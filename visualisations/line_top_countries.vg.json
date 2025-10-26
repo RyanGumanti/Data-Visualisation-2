@@ -1,8 +1,7 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "title": "Consistency Over Time — Top Countries (1992–2016)",
-  "data": { "url": "../data/top_countries_year.csv" },
-
+  "data": { "url": "data/top_countries_year.csv" },
   "params": [
     { "name": "focus", "select": { "type": "point", "fields": ["Country"] }, "bind": "legend" },
     { "name": "brushYears", "select": { "type": "interval", "encodings": ["x"] } }
