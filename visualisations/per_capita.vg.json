@@ -1,0 +1,57 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": "Total Medals (1992-2016) vs population (2016)",
+  "width": 960,
+  "height": 420,
+  "data": {"url": "data/medals_by_country.csv"},
+  "params": [
+    {
+      "name": "Metric",
+      "value": "Per million",
+      "bind": {"input": "select", "options": ["Per million", "Total"], "name": "Metric: "}
+    }
+  ],
+  "transform": [
+    {
+      "filter": "indexof(['Australia','China','France','Germany','Italy','Japan','Russia','Sweden','United States'], datum.country) >= 0"
+    },
+    {
+      "lookup": "iso3",
+      "from": {
+        "data": {
+          "url": "data/population.csv",
+          "format": {"type": "csv"}
+        },
+        "key": "Country Code",
+        "fields": ["Indicator Code","2016"]
+      }
+    },
+    { "filter": "datum['Indicator Code'] == 'SP.POP.TOTL'" },
+    { "calculate": "toNumber(datum['2016'])", "as": "population_2016" },
+    { "filter": "isFinite(datum.population_2016) && datum.population_2016 > 0" },
+    { "calculate": "datum.total / (datum.population_2016/1000000)", "as": "per_million" },
+    { "calculate": "Metric == 'Per million' ? datum.per_million : datum.total", "as": "value" },
+    { "sort": [{"field": "value", "order": "descending"}] }
+  ],
+  "mark": {"type": "bar", "tooltip": true},
+  "encoding": {
+    "y": {"field": "country", "type": "nominal", "title": "Country", "sort": "-x"},
+    "x": {
+      "field": "value",
+      "type": "quantitative",
+      "title": {
+        "expr": "Metric == 'Per million' ? 'Medals per million people (1992–2016)' : 'Total medals (1992–2016)'"
+      }
+    },
+    "color": {"field": "country", "type": "nominal", "legend": null},
+    "tooltip": [
+      {"field": "country", "title": "Country"},
+      {"field": "total", "type": "quantitative", "title": "Total medals"},
+      {"field": "population_2016", "type": "quantitative", "title": "Population (2016)", "format": ","},
+      {"field": "per_million", "type": "quantitative", "title": "Medals per million", "format": ".2f"}
+    ]
+  },
+  "config": {"view": {"stroke": null}, "axis": {"grid": true}}
+}
+
+

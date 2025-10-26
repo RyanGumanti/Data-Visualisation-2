@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Olympic Medals - Global Dominance (1992 - 2016)</title>
+
+<!-- Vega libraries -->
+<script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+
+<!-- Page styles -->
+<style>
+  :root{
+    --bg:#f6f8fb; --card:#ffffff; --text:#111827; --muted:#374151;
+    --line:#e5e7eb; --accent:#0f766e; --ring:#bfd5ff;
+  }
+  html,body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial}
+  .wrap{max-width:1100px;margin:0 auto;padding:16px}
+  h1,h2{color:var(--text);margin:0 0 .5rem}
+  p{color:var(--muted);margin:.25rem 0 1rem}
+  .card{
+    background:var(--card);border:2px solid var(--line);border-radius:14px;
+    padding:18px 20px;margin:16px auto 28px;box-shadow:0 6px 24px rgba(0,0,0,.06)
+  }
+  .intro-title{font-size:2rem}
+  .intro-sub{margin:.25rem 0 1rem;font-weight:600;color:var(--accent);font-size:1.1rem}
+  .intro-lead{font-size:1rem;line-height:1.55}
+  .intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:8px 0 10px}
+  .intro-grid h3{margin:.1rem 0 .4rem;font-size:1rem}
+  .intro-grid ul{margin:.25rem 0 .5rem 1rem;padding:0}
+  .intro-grid li{margin:.25rem 0}
+  .intro-foot{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+  .note{color:#6b7280;margin:.25rem 0 0}
+  .viz{width:100%;min-height:420px;background:var(--card);border:2px solid var(--line);border-radius:12px;margin:12px 0 32px}
+  .viz.tight{min-height:320px}
+  .section-head{margin:4px 0 8px}
+  .hint{font-size:.95rem;color:#4b5563;margin:-6px 0 12px}
+.story-intro {
+  background: #eef3f8;            
+  border-left: 6px solid #2563eb;  
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin: 40px 0 50px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+section.wrap {
+  margin-top: 10px;     
+  margin-bottom: 10px; 
+}
+.card {
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+.story-intro:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+.story-intro h2 {
+  margin-top: 0;
+  font-size: 1.7rem;
+  color: #111827;
+  font-weight: 700;
+}
+.story-intro p {
+  color: #374151;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  max-width: 80%;
+  margin-bottom: 0;
+}
+@media (max-width: 900px) {
+  .story-intro p { max-width: 100%; }
+}
+.section-card {
+  padding: 18px 20px;
+}
+.section-card .section-head { margin: 0 0 4px; }
+.section-card .hint { margin: 0 0 12px; }
+.section-card .viz {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  margin: 8px 0 0;
+}
+.section-card .body { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 10px; }
+.story-intro {
+  background: #eef3f8;
+  border-left: 6px solid #2563eb;
+  border-radius: 12px;
+  padding: 24px 32px;
+  margin: 40px auto 32px;
+  max-width: 1100px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.story-intro:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+.story-intro h2 {
+  margin-top: 0;
+  font-size: 1.7rem;
+  color: #111827;
+  font-weight: 700;
+}
+.story-intro p {
+  color: #374151;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  max-width: 85%;
+  margin-bottom: 0;
+}
+@media (max-width: 900px) {
+  .story-intro {
+    max-width: 90%;
+    padding: 20px;
+  }
+  .story-intro p {
+    max-width: 100%;
+  }
+}
+</style>
+
+</style>
+</head>
+<body>
+
+<!-- Intro -->
+<section class="wrap">
+  <div class="card">
+    <h1 class="intro-title">The Global Race for Gold: Olympic Dominance</h1>
+    <h2 class="intro-sub" style="color:#2563eb;">Trends in medal distribution, consistency, and specialisation from 1992 to 2016 By Ryan Gumanti 33116148</h2>
+
+    <p class="intro-lead">
+    his analysis examines Summer Olympics results from 1992–2016 to quantify national dominance. 
+    It evaluates three dimensions: (1) overall medal volume, (2) consistency across Games, and (3) breadth vs specialisation across sports. 
+    A focused section on Australia provides a local perspective, highlighting how a mid-sized nation sustains competitive performance across multiple Olympic cycles.
+    </p>
+
+    <div class="intro-grid">
+      <div>
+    <h3>What the dashboard shows</h3>
+    <ul>
+    <li>Which nations capture the largest share of medals and how ranks shift over time.</li>
+    <li>Stability of performance (variation across cycles, streaks versus volatility).</li>
+    <li>Breadth versus focus: distribution of medals across sports for major countries.</li>
+    <li>Australia’s efficiency and sport mix relative to larger nations.</li>
+    </ul>
+      </div>
+    </div>
+    <div class="intro-foot">
+      <p><strong>Data Sources & Declaration of AI</strong> 
+        Sources: https://data.worldbank.org/indicator/SP.POP.TOTL - World population information.
+        https://www.kaggle.com/datasets/heesoo37/120-years-of-olympic-history-athletes-and-results - Olympic information.<br>
+        I used ChatGPT to assist with this assignment. The tool was used to refine the HTML/CSS structure, troubleshoot Vega-Lite coding issues, and improve layout consistency across sections. 
+        I also sought help with wording chart descriptions and improving visual hierarchy and spacing for readability.
+        Approximately 10-15 short iterations were undertaken to review code and design choices. 
+        All outputs were reviewed, edited, and integrated manually to ensure they aligned with my dataset, design intent, and academic requirements.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Section 1 Map-->
+<section class="wrap">
+  <div class="card section-card">
+    <h2 class="section-head">Global Medal Distribution (1992–2016)</h2>
+    <p class="hint">Darker shading indicates higher total medal counts. Hover to explore details.</p>
+
+    <div class="body">
+      <p>
+        The choropleth map visualises the distribution of Olympic medals from 1992 to 2016, 
+        capturing the post–Cold War restructuring of global sporting dominance. The results confirm established leaders: the United States 
+        maintains the highest total medal count, China’s expansion becomes pronounced after the 2000s, and Russia sustains 
+        competitive performance despite geopolitical transitions.
+      </p>
+      <p>
+        Regions such as Western Europe, Australia, and East Asia exhibit consistently high medal densities, 
+        reflecting sustained investment in elite sport systems. In contrast, many African and South Asian nations show lower totals, 
+        underscoring persistent disparities linked to economic capacity, infrastructure development, and access to high-performance programs.
+      </p>
+      <p>
+        This overview establishes a global baseline for subsequent sections, which examine temporal consistency
+         and patterns of specialisation versus breadth among leading nations.
+      </p>
+    </div>
+    <div id="map" class="viz"></div>
+  </div>
+</section>
+
+<!-- Bridge -->
+<section class="wrap story-intro">
+  <h2>From the global picture to the main players</h2>
+  <p>
+    The world map gives us the big picture of Olympic success from 1992 to 2016. It shows where medals tend to cluster and which regions have been consistently competitive. 
+    To understand patterns more clearly, we now narrow the lens to a set of countries that dominate the medal table: the United States, China, Russia, Germany, France, Italy, Japan and Australia. 
+    Looking at these nations together lets us compare like with like, reduce noise from smaller teams, and see how performance moves across Olympic cycles.
+  </p>
+</section>
+
+<!-- Section 2 Normalised Graph -->
+<section class="wrap card" id="normalised">
+  <h2>Performance relative to population</h2>
+  <p class="hint">
+    Big countries usually win more medals because they field more athletes. To compare fairly, use the selector
+    to switch between <em>totals</em> and <em>medals per million people</em> for the focus countries.
+  </p>
+  <div id="percapita" class="viz tight" style="min-height:360px"></div>
+  <div class="chart-notes">
+    <p>
+      Once we account for population, the picture shifts. The United States and China remain strong in absolute terms,
+      but mid-sized nations such as Australia and Sweden often climb when measured per person. That supports the core
+      story of this page: from 1992 to 2016 the countries that invest steadily and build durable pathways stay
+      competitive whether we look at raw totals or population-adjusted returns.
+    </p>
+  </div>
+</section>
+
+<!-- Section 3 Line Graph -->
+<section class="wrap">
+  <div class="card section-card">
+    <h2 class="section-head">Consistency over time</h2>
+    <p class="hint">Top countries ranked by total medals. Hover the x-axis to focus a period, click the legend to highlight a country.</p>
+
+    <div class="body">
+      <p>
+      From 1992 to 2016, Olympic medal trends reveal strong persistence among leading nations. While some countries exhibit temporary spikes,
+      often linked to home advantage or standout athlete generations, the overall hierarchy remains stable. Sustained investment in infrastructure, 
+      coaching systems, and athlete pipelines appears to be a stronger determinant of success than short-term factors.
+      </p>
+      <p>
+    The variation in trajectories across nations highlights different performance models. Some display cyclical fluctuations 
+    tied to targeted programs or resource constraints, whereas others maintain steady outputs across decades, suggesting institutional 
+    stability and long-term strategic planning.
+      </p>
+    </div>
+    <div id="line-top-countries" class="viz tight"></div>
+    <div class="body">
+      <p>
+    This section establishes a foundation for the next part of the analysis, which explores whether dominant nations achieve success 
+    through breadth across sports or specialisation in selected disciplines.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Section 4 Breadth vs Specialisation -->
+<section class="wrap">
+  <div class="section-card">
+    <h2 class="section-head">Breadth vs specialisation</h2>
+    <p class="hint">Are the leaders broad across many sports, or concentrated in a few?</p>
+    <div id="stacked-top5-sports" class="viz tight"></div>
+    <div class="text-box">
+      <p>
+        The stacked view compares the mix of medals by sport for the leading nations from 1992 to 2016.
+        The United States shows large bands for athletics and swimming, reflecting strong emphasis on the
+        traditional high-yield disciplines. Australia, France and Germany present a more even spread,
+        suggesting breadth across multiple sports rather than reliance on one or two.
+      </p>
+      <p>
+        Japan and Sweden earn fewer medals overall but still display diversity in their medal mix.
+        Together, these profiles show two viable pathways to success: deep specialisation in a small
+        set of sports or consistent competitiveness across many.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Subheading - Aus -->
+<section class="wrap">
+  <div class="story-intro">
+    <h2>Zooming in on Australia</h2>
+    <p>
+      After exploring how the leading nations compare across time and sports, we now shift focus to Australia - one of the most consistent performers relative to its size. 
+      While larger nations like the United States and China dominate the totals, Australia’s success stands out for its efficiency and repeatable strengths. 
+      The next view looks at which sports contribute most and how that balance changes when we adjust the time window.
+    </p>
+  </div>
+</section>
+
+<!-- Aus -->
+<style>
+  .section-card {
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin: 16px auto 28px;
+    box-shadow: 0 6px 24px rgba(0,0,0,.06);
+  }
+.story-intro {
+  margin-bottom: 4px !important; 
+}
+
+.story-intro + .wrap {
+  margin-top: 0 !important;
+}
+  .aus-row-1{
+    display:grid;
+    grid-template-columns: 1.6fr 1fr;   
+    gap:24px;
+    align-items:start;
+    margin-bottom:28px;
+  }
+
+  .aus-row-2{
+    display:grid;
+    grid-template-columns: 1fr 1.8fr;  
+    gap:24px;
+    align-items:start;
+  }
+
+  .aus-row-1 .viz,
+  .aus-row-2 .viz{
+    width:100%;
+    background:#fff;
+    border:2px solid var(--line);
+    border-radius:12px;
+    min-height:360px;
+  }
+
+  #aus-sports-bar.viz{ min-height:520px; }
+
+  #aus-timeline.viz{ min-height:420px; }
+
+  .text-box h3{ margin:0 0 .5rem; color:var(--text); font-size:1.25rem; }
+  .text-box p { margin:.5rem 0; color:var(--muted); line-height:1.55; }
+
+  .aus-row-2 .text-box p{ font-size:.95rem; }
+
+  @media (max-width: 900px){
+    .aus-row-1, .aus-row-2{ grid-template-columns:1fr; }
+    #aus-sports-bar.viz{ min-height:420px; }
+    #aus-timeline.viz{ min-height:360px; }
+  }
+</style>
+
+<section class="wrap">
+  <div class="section-card">
+    <div class="aus-row-1">
+      <div id="aus-sports-bar" class="viz"></div>
+
+      <div class="text-box">
+        <h3>Australia’s medal mix</h3>
+        <p>
+        Australia’s Olympic profile demonstrates sustained strength in swimming, supported by consistent results in hockey,
+         rowing, and cycling. These disciplines form a stable performance base rather than short-term spikes, reflecting a diversified 
+         yet repeatable structure of success.
+        </p>
+        <p>
+        The interactive sliders can be used to isolate specific Olympic cycles to examine how Australia’s 
+        strengths evolve over time. When viewed alongside international comparisons, the data suggest that Australia’s 
+        advantage lies in its systemic depth, underpinned by long-term investment in athlete development and coaching pathways,
+        rather than in isolated bursts of dominance.
+        </p>
+      </div>
+    </div>
+
+    <div class="aus-row-2">
+      <div class="text-box">
+        <h3>Australia over time</h3>
+        <p>
+        Australia’s medal trajectory shows cyclical variation but a generally consistent upward trend across the modern era. 
+        Peaks often correspond to home Games and the performance of strong team or swimming cohorts, while troughs reflect generational transitions.
+        </p>
+        <p>
+        The interactive range selectors below enable users to focus on any time window up to 2016, highlighting periods of growth and consolidation.
+         Across cycles, the data reveal a clear theme of sustained infrastructure, talent identification, and coaching stability underpinning enduring
+          Olympic performance more reliably than singular high-achievement periods.
+        </p>
+      </div>
+      <div id="aus-timeline" class="viz"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Embed specs -->
+<script>
+/* MAP */
+const specMap = {
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": "Olympic Medals by Country (1992–2016)",
+  "projection": {"type": "equalEarth"},
+  "width": "container",
+  "height": 480,
+  "autosize": {"type": "fit", "contains": "padding"},
+  "layer": [
+    { "data": {"sphere": {}}, "mark": {"type": "geoshape", "fill": "#e6f0ff"} },
+    { "data": {"graticule": {}}, "mark": {"type": "geoshape", "stroke": "#bcd0ee", "strokeWidth": 0.6} },
+
+    /* basemap */
+    {
+      "data": {
+        "url": "data/world_map/ne_110m.json",
+        "format": {"type": "topojson", "feature": "ne_110m_admin_0_countries"}
+      },
+      "mark": {"type": "geoshape", "fill": "#e5e7eb", "stroke": "#374151", "strokeWidth": 0.75}
+    },
+    {
+      "data": {
+        "url": "data/world_map/ne_110m.json",
+        "format": {"type": "topojson", "feature": "ne_110m_admin_0_countries"}
+      },
+      "transform": [
+        {
+          "lookup": "properties.ADM0_A3",
+          "from": {
+            "data": {
+              "url": "data/medals_by_country.csv"
+            },
+            "key": "iso3",                      
+            "fields": ["country","total","gold","silver","bronze","first_year","last_year"]
+          }
+        },
+        { "calculate": "isValid(datum.country) ? datum.country : datum.properties.NAME", "as": "country_label" },
+
+        /* Default any missing values to 0 */
+        { "calculate": "isValid(datum.total)  ? toNumber(datum.total)  : 0", "as": "total0"  },
+        { "calculate": "isValid(datum.gold)   ? toNumber(datum.gold)   : 0", "as": "gold0"   },
+        { "calculate": "isValid(datum.silver) ? toNumber(datum.silver) : 0", "as": "silver0" },
+        { "calculate": "isValid(datum.bronze) ? toNumber(datum.bronze) : 0", "as": "bronze0" }
+      ],
+      "mark": {"type": "geoshape", "stroke": "#111827", "strokeOpacity": 0.25, "strokeWidth": 0.25},
+      "encoding": {
+        "color": {
+          "field": "total0",
+          "type": "quantitative",
+          "title": "Medals (1992–2016)",
+          "scale": {"type": "threshold", "domain": [1,5,20,50,100,200], "scheme": "blues"}
+        },
+        "tooltip": [
+          {"field": "country_label", "title": "Country"},
+          {"field": "total0", "title": "Total"},
+          {"field": "gold0", "title": "Gold"},
+          {"field": "silver0", "title": "Silver"},
+          {"field": "bronze0", "title": "Bronze"}
+        ]
+      }
+    }
+  ],
+  "config": {"legend": {"orient": "bottom"}, "view": {"stroke": null}}
+};
+vegaEmbed("#map", specMap, {actions:false}).catch(e => console.error("Map error:", e));
+
+/*  OTHER CHARTS  */
+vegaEmbed("#percapita", "visualisations/per_capita.vg.json", {actions:false});
+vegaEmbed("#line-top-countries", "visualisations/line_top_countries.vg.json", {actions:false});
+vegaEmbed("#stacked-top5-sports", "visualisations/stacked-top5-sports.vg.json", {actions:false});
+vegaEmbed("#aus-sports-bar", "visualisations/aus_sports_bar.vg.json", {actions:false});
+vegaEmbed("#aus-timeline", "visualisations/aus_timeline.vg.json", {actions:false});
+</script>
+</body>
+</html>

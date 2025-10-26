@@ -1,0 +1,64 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": "Olympic Medals by Country (1992–2016)",
+  "projection": {"type": "equalEarth"},
+  "width": "container",
+  "height": 480,
+  "autosize": {"type": "fit", "contains": "padding"},
+  "layer": [
+    { "data": {"sphere": {}}, "mark": {"type": "geoshape", "fill": "#e6f0ff"} },
+    { "data": {"graticule": {}}, "mark": {"type": "geoshape", "stroke": "#bcd0ee", "strokeWidth": 0.6} },
+    {
+      "data": {
+        "url": "data/world_map/ne_110m.json",
+        "format": {"type": "topojson", "feature": "ne_110m_admin_0_countries"}
+      },
+      "mark": {"type": "geoshape", "fill": "#e5e7eb", "stroke": "#374151", "strokeWidth": 0.75}
+    },
+
+    {
+      "data": {
+        "url": "data/world_map/ne_110m.json",
+        "format": {"type": "topojson", "feature": "ne_110m_admin_0_countries"}
+      },
+      "transform": [
+        {
+          "lookup": "properties.ADM0_A3",
+          "from": {
+            "data": {
+              "url": "data/medals_by_country.csv"
+            },
+            "key": "iso3",                      
+            "fields": ["country","total","gold","silver","bronze","first_year","last_year"]
+          }
+        },
+
+        { "calculate": "isValid(datum.country) ? datum.country : datum.properties.NAME", "as": "country_label" },
+
+        { "calculate": "isValid(datum.total)  ? toNumber(datum.total)  : 0", "as": "total0"  },
+        { "calculate": "isValid(datum.gold)   ? toNumber(datum.gold)   : 0", "as": "gold0"   },
+        { "calculate": "isValid(datum.silver) ? toNumber(datum.silver) : 0", "as": "silver0" },
+        { "calculate": "isValid(datum.bronze) ? toNumber(datum.bronze) : 0", "as": "bronze0" }
+      ],
+      "mark": {"type": "geoshape", "stroke": "#111827", "strokeOpacity": 0.25, "strokeWidth": 0.25},
+      "encoding": {
+        "color": {
+          "field": "total0",
+          "type": "quantitative",
+          "title": "Medals (1992–2016)",
+          "scale": {"type": "threshold", "domain": [1,5,20,50,100,200], "scheme": "blues"}
+        },
+        "tooltip": [
+          {"field": "country_label", "title": "Country"},
+          {"field": "total0", "title": "Total"},
+          {"field": "gold0", "title": "Gold"},
+          {"field": "silver0", "title": "Silver"},
+          {"field": "bronze0", "title": "Bronze"}
+        ]
+      }
+    }
+  ],
+  "config": {"legend": {"orient": "bottom"}, "view": {"stroke": null}}
+}
+
+

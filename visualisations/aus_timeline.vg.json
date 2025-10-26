@@ -1,0 +1,22 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": "Australia - Medals over Time",
+  "data": {"url": "data/aus_year.csv"},
+  "width": "container",
+  "height": 280,
+  "autosize": {"type": "fit", "contains": "padding"},
+  "params": [
+    {"name": "yearMin", "value": 1896, "bind": {"input": "range", "min": 1896, "max": 2016, "step": 4}},
+    {"name": "yearMax", "value": 2016, "bind": {"input": "range", "min": 1896, "max": 2016, "step": 4}}
+  ],
+  "transform": [
+    {"filter": "isValid(datum.Medals)"},
+    {"filter": "datum.Year >= yearMin && datum.Year <= yearMax"}
+  ],
+  "mark": {"type": "line", "point": true},
+  "encoding": {
+    "x": {"field": "Year", "type": "quantitative", "title": "Year", "axis": {"tickMinStep": 4}},
+    "y": {"field": "Medals", "type": "quantitative", "title": "Medals"},
+    "tooltip": [{"field": "Year"}, {"field": "Medals", "type": "quantitative"}]
+  }
+}

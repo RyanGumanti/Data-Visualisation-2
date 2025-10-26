@@ -1,0 +1,53 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": "Consistency Over Time — Top Countries (1992–2016)",
+  "data": { "url": "../data/top_countries_year.csv" },
+
+  "params": [
+    { "name": "focus", "select": { "type": "point", "fields": ["Country"] }, "bind": "legend" },
+    { "name": "brushYears", "select": { "type": "interval", "encodings": ["x"] } }
+  ],
+
+  "transform": [
+    {
+      "filter": {
+        "field": "Country",
+        "oneOf": [
+          "United States","Germany","France","United Kingdom","China",
+          "Italy","Russia","Sweden","Japan","Australia"
+        ]
+      }
+    },
+    { "filter": "datum.Year >= 1992 && datum.Year <= 2016" },  
+    { "filter": { "param": "brushYears", "empty": true } }
+  ],
+
+  "mark": { "type": "line", "point": true },
+
+  "encoding": {
+    "x": {
+      "field": "Year",
+      "type": "quantitative",
+      "title": "Olympic Year",
+      "axis": { "tickMinStep": 4 }
+    },
+    "y": { "field": "Medals", "type": "quantitative", "title": "Medal count" },
+    "color": {
+      "field": "Country",
+      "type": "nominal",
+      "legend": { "title": "Country (click to focus)" }
+    },
+    "opacity": {
+      "condition": { "param": "focus", "value": 1 },
+      "value": 0.18
+    },
+    "tooltip": [
+      { "field": "Country" },
+      { "field": "Year", "type": "quantitative" },
+      { "field": "Medals", "type": "quantitative" }
+    ]
+  },
+
+  "width": 980,
+  "height": 380
+}

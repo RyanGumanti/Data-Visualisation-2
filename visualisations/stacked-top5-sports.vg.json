@@ -1,0 +1,55 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": "Breadth vs Specialisation — Stacked by Sport (1992–2016)",
+  "data": { "url": "data/medals.csv" },
+  "transform": [
+    {
+      "filter": "indexof(['USA', 'China', 'Russia', 'Germany', 'Australia', 'France', 'Italy', 'Japan', 'Sweden'], datum.Country) >= 0"
+    },
+    {
+      "filter": "isValid(datum.Medal) && datum.Medal != ''"
+    },
+    {
+      "calculate": "1",
+      "as": "count"
+    },
+    {
+      "aggregate": [
+        { "op": "sum", "field": "count", "as": "Medals" }
+      ],
+      "groupby": ["Country", "Sport"]
+    }
+  ],
+  "mark": { "type": "bar" },
+  "encoding": {
+    "x": {
+      "field": "Country",
+      "type": "nominal",
+      "title": "Top Countries",
+      "sort": ["USA", "China", "Russia", "Germany", "Australia", "France", "Italy", "Japan", "Sweden"],
+      "axis": { "labelAngle": 0 }
+    },
+    "y": {
+      "aggregate": "sum",
+      "field": "Medals",
+      "type": "quantitative",
+      "title": "Medals"
+    },
+    "color": {
+      "field": "Sport",
+      "type": "nominal",
+      "legend": { "title": "Sport" }
+    },
+    "tooltip": [
+      { "field": "Country", "title": "Country" },
+      { "field": "Sport", "title": "Sport" },
+      { "aggregate": "sum", "field": "Medals", "title": "Medals" }
+    ]
+  },
+  "width": 900,
+  "height": 400,
+  "config": {
+    "view": { "stroke": null },
+    "axis": { "labelFontSize": 12, "titleFontSize": 13 }
+  }
+}

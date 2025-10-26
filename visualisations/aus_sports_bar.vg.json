@@ -1,0 +1,24 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": "Australia - Medals by Sport (Use Sliders to Adjust Years)",
+  "data": {"url": "data/medals.csv"},
+  "width": "container",
+  "height": 400,
+  "autosize": {"type": "fit", "contains": "padding"},
+  "params": [
+    {"name": "yearMin", "value": 1980, "bind": {"input": "range", "min": 1896, "max": 2016, "step": 4}},
+    {"name": "yearMax", "value": 2016, "bind": {"input": "range", "min": 1896, "max": 2016, "step": 4}}
+  ],
+  "transform": [
+    {"filter": "datum.Country == 'Australia' && isValid(datum.Medal) && datum.Medal != ''"},
+    {"filter": "datum.Year >= yearMin && datum.Year <= yearMax"},
+    {"calculate": "1", "as": "count"},
+    {"aggregate": [{"op": "sum", "field": "count", "as": "Medals"}], "groupby": ["Sport"]}
+  ],
+  "mark": {"type": "bar"},
+  "encoding": {
+    "y": {"field": "Sport", "type": "nominal", "sort": "-x", "title": "Sport"},
+    "x": {"field": "Medals", "type": "quantitative", "title": "Medals"},
+    "tooltip": [{"field": "Sport"}, {"field": "Medals", "type": "quantitative"}]
+  }
+}
